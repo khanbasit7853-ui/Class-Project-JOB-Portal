@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Job - Job Portal</title>
+  <style>
+    body {
+      background: #f5f7fa;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: #007bff;
+      color: white;
+      text-align: center;
+      padding: 15px 0;
+      position: relative;
+    }
+
+    .back-btn {
+      position: absolute;
+      left: 20px;
+      top: 15px;
+      background: white;
+      color: #007bff;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s ease;
+    }
+
+    .back-btn:hover {
+      background: #e2e6ea;
+    }
+
+    form {
+      max-width: 500px;
+      margin: 40px auto;
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    label {
+      display: block;
+      margin: 10px 0 5px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 1rem;
+      margin-bottom: 15px;
+      outline: none;
+    }
+
+    input:focus, textarea:focus {
+      border-color: #007bff;
+    }
+
+    button {
+      width: 100%;
+      background: #007bff;
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 6px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    footer {
+      text-align: center;
+      background: #007bff;
+      color: white;
+      padding: 10px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <button class="back-btn" onclick="window.location.href='index.html'">⬅ Back</button>
+    <h1>Add New Job</h1>
+  </header>
+
+  <form id="jobForm" onsubmit="saveJob(event)">
+    <label>Job Title</label>
+    <input type="text" id="jobTitle" required>
+
+    <label>Company Name</label>
+    <input type="text" id="company" required>
+
+    <label>Location</label>
+    <input type="text" id="location" required>
+
+    <label>Description</label>
+    <textarea id="description" rows="4" required></textarea>
+
+    <label>Image URL (optional)</label>
+    <input type="text" id="image">
+
+    <label>Requirements (comma-separated)</label>
+    <input type="text" id="requirements" placeholder="e.g. HTML, CSS, JavaScript" required>
+
+    <button type="submit">Add Job</button>
+  </form>
+
+  <footer>
+    <p>© 2025 Job Portal | Created by Abdul Basit</p>
+  </footer>
+
+  <script>
+    function saveJob(event) {
+      event.preventDefault();
+
+      const title = document.getElementById("jobTitle").value.trim();
+      const company = document.getElementById("company").value.trim();
+      const location = document.getElementById("location").value.trim();
+      const description = document.getElementById("description").value.trim();
+      const image = document.getElementById("image").value.trim() || "images/default-job.jpg";
+      const requirements = document.getElementById("requirements").value.split(",").map(r => r.trim());
+
+      if (!title || !company || !location || !description || requirements.length === 0) {
+        alert("⚠️ Please fill in all required fields.");
+        return;
+      }
+
+      const newJob = { title, company, location, description, image, requirements };
+
+      // Get existing jobs
+      const existingJobs = JSON.parse(localStorage.getItem("customJobs")) || [];
+      existingJobs.push(newJob);
+
+      // Save back to localStorage
+      localStorage.setItem("customJobs", JSON.stringify(existingJobs));
+
+      alert("✅ Job added successfully!");
+      document.getElementById("jobForm").reset();
+    }
+  </script>
+</body>
+</html>

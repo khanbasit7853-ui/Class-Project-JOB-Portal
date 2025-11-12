@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Job Portal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- ====== Header ====== -->
+  <header>
+    <div class="header-left">
+      <h1>Job Portal</h1>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="#job-listings">Jobs</a></li>
+         <li><a href="about.html">About</a></li>
+         <li><a href="add-job.html">Add Job</a></li>
+
+        </ul>
+      </nav>
+    </div>
+
+    <!-- ✅ Search bar on the right -->
+    <div class="header-right">
+      <div class="search-bar">
+        <input type="text" id="searchBox" placeholder="Search jobs..." />
+        <button onclick="searchJobs()">Search</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ====== Hero Section ====== -->
+  <section id="hero" class="hero">
+    <h2>Find Your Dream Job</h2>
+    <p>Search and apply to top companies hiring now!</p>
+  </section>
+
+  <!-- ====== Job Listings Section ====== -->
+  <section id="job-listings" class="job-listings">
+    <!-- Jobs will appear here dynamically from scripts.js -->
+  </section>
+
+
+
+  <!-- ====== Footer ====== -->
+  <footer>
+    <p>© 2025 Job Portal. All rights reserved at Abdul Basit.</p>
+  </footer>
+
+  <!-- ✅ Job Requirements Modal -->
+  <div id="requirementModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal()">&times;</span>
+      <h2 id="modal-title"></h2>
+      <h4>📋 Requirements</h4>
+      <ul id="modal-requirements"></ul>
+      <button class="apply-now-btn" onclick="openApplyModal()">Proceed to Apply</button>
+    </div>
+  </div>
+
+  <!-- ✅ Apply Form Modal -->
+  <div id="applyModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeApplyModal()">&times;</span>
+      <h2>Apply for Job</h2>
+
+      <form id="applyForm" onsubmit="submitApplication(event)">
+        <input type="text" name="name" placeholder="Full Name" required />
+        <input type="email" name="email" placeholder="Email Address" required />
+        <input type="tel" name="phone" placeholder="Phone Number" required />
+        <textarea name="message" rows="3" placeholder="Why should we hire you?" required></textarea>
+
+        <button type="submit">Submit Application</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="scripts.js"></script>
+</body>
+</html>
